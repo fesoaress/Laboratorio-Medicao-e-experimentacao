@@ -55,6 +55,8 @@ pip install -r dashboard/requirements.txt
 streamlit run dashboard/app.py
 ```
 
+Para gerar figuras, análises e testes locais use também `pip install -r codigo/requirements_analise.txt`.
+
 Para reproduzir a coleta **em uma pasta de saída separada** e evitar sobrescrever o snapshot do estudo:
 
 ```bash
@@ -70,4 +72,4 @@ Os resultados variam conforme a máquina e estado do sistema. Não execute bench
 
 O documento preserva **Introdução → Contexto → Metodologia (3.1–3.6) → Resultados (4.1–4.3) → Conclusão → Referências**, com GQM, sete categorias, tabela de métricas, inovações, gráficos e ameaças à validade. O dashboard é **complementar**, não substitui o relatório.
 
-O trabalho técnico está preparado; antes da entrega acadêmica é necessário preencher nomes completos, link/screenshot real do GitHub Projects, WIP, comprovar a movimentação/assignees das issues do trio, confirmar que nenhum outro grupo escolheu SQLite e revisar os resultados. Os resultados foram medidos no ambiente computacional de apoio, **não nos computadores dos integrantes**.
+O utilitário de montagem de Word (`codigo/atualizar_relatorio.py`) usa como base um DOCX anterior que está no pacote de entrega; o documento final já está fornecido em `documentos/`. O trabalho técnico está preparado; antes da entrega acadêmica é necessário preencher nomes completos, link/screenshot real do GitHub Projects, WIP, comprovar a movimentação/assignees das issues do trio, confirmar que nenhum outro grupo escolheu SQLite e revisar os resultados. Os resultados foram medidos no ambiente computacional de apoio, **não nos computadores dos integrantes**.
