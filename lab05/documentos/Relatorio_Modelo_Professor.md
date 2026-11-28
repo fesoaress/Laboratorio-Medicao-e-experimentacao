@@ -1,6 +1,6 @@
 # Relatório de Laboratório — LAB05
 
-**Disciplina:** Laboratório de Experimentação de Software | **Professor:** Danilo Maia | **Grupo:** Islayder, Vinícius e Fernanda (nomes completos a conferir) | **Data:** 21/11/2026
+**Disciplina:** Laboratório de Experimentação de Software | **Professor:** Danilo Maia | **Grupo:** Islayder, Vinícius e Fernanda (nomes completos a conferir) | **Coleta:** 21/11/2026 · **Revisão:** 28/11/2026
 
 **Experimento:** impacto de índices secundários na latência de consultas pontuais no SQLite.
 
@@ -62,14 +62,16 @@ A medição de consultas com poucos microssegundos é sensível a aquecimento de
 
 ### 3.3 Etapas
 
-| Entrega | Evidência | Papel sugerido |
-|---|---|---|
-| Lab05S01 (5 pt) | Proposta, critérios do software, GQM, categorias, piloto com 20 pares | Islayder: método; Vinícius: coleta; Fernanda: análise |
-| Lab05S02 (5 pt) | Coleta com 80 pares, métricas, validação, análise e ameaças à validade | Vinícius: execução; Fernanda: estatística; Islayder: validade |
-| Lab05S03 (5 pt) | Interpretação, impacto, conclusões, limitações | Fernanda: impacto; Islayder: documento; Vinícius: SQL |
-| Final (5 pt) | Relatório do modelo do professor e apresentação de 10 minutos | Trio |
+| Sprint / issues reais | Evidências preparadas | Responsáveis previstos (não autoria comprovada) |
+|:--|:--|:--|
+| Lab05S01 — #100, #101, #102 (5 pt) | Proposta, GQM, 7 categorias e piloto com 20 pares | Islayder: método; Vinícius: piloto; Fernanda: análise |
+| Lab05S02 — #103, #104, #105 (5 pt) | 160 medições; 80 pares, testes e gráficos | Islayder: validade; Vinícius: execução; Fernanda: estatística |
+| Lab05S03 — #106, #107, #108 (5 pt) | Resultados, impacto, limitações e documentação | Islayder: relatório; Vinícius: planos SQL; Fernanda: impacto |
+| Final — #109, #110, #111 (5 pt) | Relatório no modelo do professor e apresentação de 10 min | Islayder: 3 min; Vinícius: 3min30; Fernanda: 3min30 |
 
-Os papéis acima são **proposta de divisão**, não atribuição de execução histórica pelos estudantes. A captura do Kanban e os números reais das issues serão preenchidos após o GitHub Projects ser organizado.
+As [12 issues](Plano_Issues_Sprints.md) representam a divisão **planejada**, não trabalho individual certificado. No GitHub, `Islayder` está atribuído às #100, #103, #106 e #109; as tarefas de Vinícius e Fernanda precisam dos usernames confirmados. O [PR #99](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/pull/99) permanece em rascunho.
+
+**Configuração de processo (GitHub Projects v2):** o modelo exige as colunas Backlog → To Do → Doing → Review → Done, limite de WIP aplicado e uma **captura verdadeira** ao final. Propõe-se WIP de 2 em Doing e 2 em Review, mas não foi comprovado que esteja configurado. **Pendente inserir link e print do GitHub Projects v2.** Não serão inventados snapshots, assignees ou estados de execução.
 
 ### 3.4 Ferramentas
 
@@ -98,11 +100,21 @@ Duas tabelas sintéticas de 60.000 registros; 10 sessões × 8 pares de blocos �
 
 ### 4.2 Visualização Gráfica
 
-**RQ1 — Latência:** 2,10297 ms sem índice versus 0,006355 ms com índice. A pasta de gráficos do pacote local contém a comparação, a aceleração das sessões e os boxplots logarítmicos.
+**RQ1 — Quanto o índice reduz a latência da busca?** Medianas por cenário: 2,10297 ms sem índice e 0,006355 ms com índice (redução descritiva de 99,70%).
 
-**RQ2 — Planos SQL:** `SCAN pedidos_sem` sem índice; `SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave=?)` com índice. Trata-se de categorias nominais; a diferença é visualizada em um diagrama comparativo.
+![RQ1 - Latência mediana](../graficos/01_latencia.svg)
 
-**RQ3 — Espaço:** 1.101 páginas antes do índice e 1.262 depois, com páginas de 4.096 bytes, ou 644 KiB adicionais.
+![RQ1 - Aceleração por sessão](../graficos/02_aceleracao_sessoes.svg)
+
+![RQ1 - Distribuição dos blocos](../graficos/03_distribuicao_blocos.svg)
+
+**RQ2 — O plano muda quando criamos o índice?** Observou-se `SCAN` antes e `SEARCH ... USING INDEX` após a criação.
+
+![RQ2 - Planos SQL](../graficos/04_planos_execucao.svg)
+
+**RQ3 — Quanto espaço extra o índice ocupa?** Foram 161 páginas adicionais de 4 KiB, totalizando 644 KiB.
+
+![RQ3 - Armazenamento adicional](../graficos/05_espaco_indice.svg)
 
 ### 4.3 Discussão
 
@@ -120,7 +132,7 @@ Duas tabelas sintéticas de 60.000 registros; 10 sessões × 8 pares de blocos �
 
 Neste benchmark local, o índice foi associado à redução descritiva de **99,70%** da latência mediana, com evidência estatística favorável (p unilateral 0,000977); o plano mudou de SCAN para SEARCH USING INDEX; o custo adicional foi de 644 KiB. A recomendação para aplicações reais é **medir consultas representativas, examinar planos e custos antes de decidir indexar**. O estudo não permite garantir o mesmo ganho em produção.
 
-**Antes de entregar:** confirmar se o SQLite está disponível ao grupo; completar nomes, GitHub Projects e issues; revisar e eventualmente reexecutar no computador do grupo; confirmar cronograma.
+**Antes de entregar:** confirmar se o SQLite está disponível ao grupo; completar nomes, link do GitHub Projects, WIP, screenshot e atribuições reais das issues; revisar e eventualmente reexecutar no computador do grupo; confirmar cronograma.
 
 ## 6. Referências
 
