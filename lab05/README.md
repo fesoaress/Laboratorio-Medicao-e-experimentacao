@@ -48,6 +48,8 @@ lab05/
 
 ## Validação automatizada e apresentação
 
+**CI confirmado (28/11/2026):** os testes de dados e o smoke test do Streamlit passaram no [GitHub Actions](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/actions/runs/46199987184). O painel ainda não foi testado visualmente em navegador externo nem publicado.
+
 - [Apresentação atualizada de 10 minutos](apresentacao/Roteiro_Dashboard_10min.md): Islayder 3 min, Vinícius 3min30 e Fernanda 3min30; inclui os **cinco** RQs, a extensão de intervalos e as inserções.
 - [Guia para montar e comprovar o GitHub Projects v2](documentos/Guia_GitHub_Projects.md).
 - Verificação local: `pytest -q lab05/tests` e `python -m compileall -q lab05`.
