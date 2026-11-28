@@ -89,7 +89,7 @@ Metodologia de análise: a busca pontual usa 10 sessões, 80 pares e 8.000 consu
 | Lab05S03 (5 pts) · #106–#108 | Discussão do trade-off de leitura/escrita e ameaças à validade; dashboard Streamlit e visualizações revisadas. | Divisão proposta: Islayder — documento; Vinícius — SQL; Fernanda — impacto. |
 | Entrega final (5 pts) · #109–#111 | Relatório no template do professor, gráficos por RQ, dashboard e código no GitHub, slides/roteiro em revisão. | Divisão proposta: Islayder 3min; Vinícius 3min30; Fernanda 3min30. |
 
-O código e as medições foram produzidos neste ambiente de apoio computacional, não diretamente nas máquinas do trio. As issues #100–#111 registram uma divisão proposta de atividades ainda pendente de validação individual; não se atribui retrospectivamente a autoria dos dados a pessoas específicas.
+O código e as medições foram produzidos neste ambiente de apoio computacional, não diretamente nas máquinas do trio. As issues #100–#111 registram a divisão planejada entre os participantes: Islayder (GitHub `Islayder`: #100, #103, #106, #109), Vinícius (GitHub `viniciusgomesrod`: #101, #104, #107, #110) e Fernanda (GitHub `fesoaress`: #102, #105, #108, #111). Todas precisam de revisão individual antes de serem marcadas como concluídas; os assignees, por si, não comprovam autoria da execução.
 
 Planejamento por sprint: S01 #100–#102, S02 #103–#105, S03 #106–#108 e entrega final #109–#111. O README e o relatório do GitHub devem apontar para a branch Laboratorio-5 e o PR #99; os artefatos novos ampliam, mas não apagam as campanhas anteriores.
 
@@ -101,7 +101,7 @@ Política WIP proposta para adoção: no máximo 2 issues em Doing simultaneamen
 
 Captura obrigatória do board: PENDENTE. Incluir imagem autêntica do GitHub Projects v2, com seu link, colunas, status e limites de WIP observáveis. Não há print verificado para inserir neste documento.
 
-As issues demonstram planejamento no GitHub, não movimentações de Kanban nem aprovação das sprints. Ao concluir as etapas, anexar commits e evidências, associar os assignees verdadeiros e somente então atualizar os status do quadro.
+As issues demonstram planejamento no GitHub, não movimentações de Kanban nem aprovação das sprints. Ao concluir as etapas, anexar commits e evidências, registrar as evidências de cada participante e somente então atualizar os status do quadro.
 
 ### 3.4 Ferramentas
 
@@ -230,7 +230,7 @@ O dashboard Streamlit complementa, mas não substitui, este relatório obrigató
 
 Recomendações acionáveis: medir o perfil de consultas da aplicação; verificar seletividade e planos SQL; fazer benchmark com dados representativos; contabilizar os custos em inserções e armazenamento; testar em hardware e volume próximos aos reais antes do deploy. Trabalhos futuros: medir criação de índices, consultas com múltiplas colunas, UPDATE/DELETE, concorrência, WAL e diferentes versões do motor.
 
-Pendências de entrega não inferidas: aprovação do trio; confirmar exclusividade do SQLite; preencher nomes completos e prazo; criar ou comprovar o GitHub Projects com WIP aplicado, estados reais e screenshot; associar responsáveis reais às issues e revisar o PR. As medições desta versão vieram do ambiente de apoio computacional e não devem ser atribuídas sem evidência pessoal aos estudantes.
+Pendências de entrega não inferidas: aprovação do trio; confirmar exclusividade do SQLite; preencher nomes completos e prazo; criar ou comprovar o GitHub Projects com WIP aplicado, estados reais e screenshot; validar contribuições e conclusão de cada issue no quadro e revisar o PR. As medições desta versão vieram do ambiente de apoio computacional e não devem ser atribuídas sem evidência pessoal aos estudantes.
 
 ## 6. Referências
 
