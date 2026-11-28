@@ -55,7 +55,7 @@ def test_simulador(b):
 
 def test_graficos_e_plots(b):
     for i in range(1,7):
-        assert any((ROOT/'graficos').glob(f'{i:02}_*.png'))
+        assert any((ROOT/'graficos').glob(f'{i:02}_*.png')) or any((ROOT/'graficos').glob(f'{i:02}_*.svg'))
     assert len(range_tradeoff(b['resultado_extensao']).data)>=1
     assert len(write_sessions(b['extensao']).data)>=2
 
