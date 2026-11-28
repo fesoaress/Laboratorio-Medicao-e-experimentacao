@@ -54,7 +54,7 @@ with tabs[0]:
     b.metric('Intervalo 0,1%: aceleração',f'{rsmall["razao_mediana_blocos"]:.1f}×')
     c.metric('Intervalo 50%: índice mais lento',f'{1/rbig["razao_mediana_blocos"]:.1f}×')
     d0.metric('Sobrecusto de inserção',f'{w["sobrecusto_pct"]:.1f}%')
-    st.plotly_chart(range_tradeoff(new),width='stretch')
+    st.plotly_chart(range_tradeoff(new),width='stretch',key='tradeoff_panorama')
     st.caption('Eixo vertical logarítmico. Intervalos bootstrap descrevem a variação entre sessões locais. As comparações de intervalos são exploratórias, sem ajuste para testes múltiplos.')
     st.markdown('**Síntese:** o índice foi muito vantajoso em buscas seletivas, perdeu relevância perto de 10% e aumentou a latência quando metade ou mais da tabela foi percorrida. Isso não é regra universal para outras consultas ou máquinas.')
 
@@ -81,7 +81,7 @@ with tabs[2]:
     st.plotly_chart(range_pair(new,pct),width='stretch')
     st.caption(f'Consulta SQL retorna agregação dos comprimentos dos valores em um intervalo de {r["linhas_intervalo"]:,} chaves. '
                f'P unilateral exploratório: {r["p_unilateral"]:.5f}; sessões favoráveis: {r["sessoes_favoraveis"]}/{r["n_sessoes"]}.')
-    st.plotly_chart(range_tradeoff(new),width='stretch')
+    st.plotly_chart(range_tradeoff(new),width='stretch',key='tradeoff_intervalos')
     st.dataframe(pd.DataFrame(new['intervalos'])[['seletividade_pct','linhas_intervalo','sem_indice_mediana_ms','com_indice_mediana_ms','razao_mediana_blocos','p_unilateral']],hide_index=True,width='stretch')
 
 with tabs[3]:
