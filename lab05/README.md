@@ -1,44 +1,73 @@
-# Lab05 — Experimento em software real (SQLite)
+# Lab05 — SQLite Index Lab
 
-**Pergunta:** quanto um índice secundário altera a latência de uma busca pontual no SQLite?
+**PUC Minas — Laboratório de Experimentação de Software.** Estudo do SQLite real em execução local, com dados sintéticos; comparação com/sem índice secundário.
 
-Projeto da disciplina **Laboratório de Experimentação de Software**, PUC Minas, prof. Danilo Maia. Grupo: Islayder, Vinícius e Fernanda.
+A entrega reúne o **relatório no modelo do professor** (não um artigo científico), um **dashboard Streamlit** para explorar os dados, scripts reproduzíveis e registros brutos. A ampliação complementa a busca pontual original com seletividade de intervalos, inserções e armazenamento.
 
-**Software:** SQLite real em execução local, não mineração de repositório GitHub. **Dados:** sintéticos. **Snapshot medido:** SQLite 3.46.1, Python 3.13.5, Linux, 21/11/2026.
+## Perguntas e respostas observadas
 
-| Resultado deste ambiente | Valor |
-|---|---:|
-| Registros por tabela | 60.000 |
-| Consultas por tratamento | 4.000 |
-| Mediana sem índice | 2,10297 ms |
-| Mediana com índice | 0,006355 ms |
-| Redução descritiva | 99,70% |
-| Teste unilateral dos sinais, 10 sessões | p = 0,000977 |
-| Armazenamento extra do índice | 644 KiB |
+| RQ | Pergunta | Resultado do benchmark local |
+|---|---|---|
+| RQ1 | Busca pontual acelera? | 2,103 ms sem índice versus 0,006355 ms com; ~330,9× (21/11/2026) |
+| RQ2 | A seletividade muda o efeito? | 0,1%: 52,7× mais rápido; 1%: 8,4×; 10%: diferença pequena; 50%: ~3,5× mais lento; 100%: ~5,6× mais lento (28/11/2026) |
+| RQ3 | Quanto custam inserções? | 1,167 ms sem versus 1,312 ms com, por lote de 150 inserções incluindo COMMIT; +12,4% |
+| RQ4 | Qual o custo de armazenamento? | +644 KiB na base inicial |
+| RQ5 | O plano SQL muda? | SCAN sem índice, SEARCH USING INDEX com índice para busca pontual |
 
-Esses resultados são de um benchmark local específico e **não representam desempenho garantido em produção**.
+**Alcance dos resultados:** laboratório em um único ambiente Linux x86_64 usando SQLite 3.46.1/Python 3.13.5. Os dados são sintéticos. Não há garantia para produção, aplicações diferentes ou versões futuras. A campanha original é independente da ampliação; **não combine tempos absolutos entre campanhas** como se fossem uma medição simultânea. O p unilateral exploratório na seletividade de 10% foi 0,0547: não houve evidência suficiente de benefício nesse nível sob o teste escolhido. Vários cenários foram avaliados sem correção de múltiplos testes.
 
-## Divisão do trio no GitHub
+## Estrutura
 
-[Ver plano de 12 issues por sprint e integrante](documentos/Plano_Issues_Sprints.md). A divisão representa responsabilidades propostas; não presume a execução histórica por cada integrante.
+```text
+lab05/
+├── README.md
+├── dashboard/
+│   ├── app.py                 # Streamlit; análise exploratória
+│   ├── core.py                # Cálculos e gráficos Plotly testáveis
+│   └── requirements.txt
+├── codigo/
+│   ├── experimento_sqlite.py  # Campanha original
+│   ├── analisar_resultados.py
+│   ├── benchmark_extensao.py  # Nova coleta, intervalos e INSERT
+│   ├── analise_extensao.py    # Estatística da nova coleta
+│   └── gerar_graficos.py      # Figuras para o relatório
+├── dados/
+│   ├── medicoes_blocos.csv
+│   ├── medicoes_intervalos.csv
+│   ├── medicoes_insercoes.csv
+│   ├── resumo_sessoes.csv
+│   ├── resumo_sessoes_extensao.csv
+│   ├── analise.json
+│   ├── analise_extensao.json
+│   ├── metadados.json
+│   └── metadados_extensao.json
+├── graficos/                  # PNG + SVG vetorial por RQ
+├── documentos/                # DOCX/PDF no template docente
+└── tests/                     # Testes de integridade e cálculos
+```
 
-## Entregas
+## Execução local
 
-- **S01 (5 pontos):** proposta, critérios do software, hipóteses, GQM, sete categorias e piloto.
-- **S02 (5 pontos):** execução, validação, dados e análise inferencial.
-- **S03 (5 pontos):** interpretação, impacto hipotético e ameaças à validade.
-- **Final (5 pontos):** documento no [modelo do professor](documentos/Relatorio_Modelo_Professor.md) e apresentação de 10 minutos.
+Python 3.11+ com SQLite embutido, mais dependências de análise do `dashboard/requirements.txt` para o dashboard. Para executar o painel com os dados versionados:
 
-## Documentação
+```bash
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py
+```
 
-O relatório do repositório usa as seções exigidas pelo arquivo `Template_Relatorio_Laboratorio.docx`: Introdução, Contexto, Metodologia (3.1–3.6), Resultados (4.1–4.3), Conclusão e Referências.
+Para reproduzir a coleta **em uma pasta de saída separada** e evitar sobrescrever o snapshot do estudo:
 
-O pacote local inclui também uma versão DOCX/PDF do mesmo relatório, os gráficos, os slides e os scripts completos. Estes arquivos binários **ainda não estão nesta branch do GitHub**; não são substituídos por links de sandbox. Os scripts e resultados versionados identificam a medição; verificar contra o pacote original antes da entrega.
+```bash
+python codigo/benchmark_extensao.py --outdir nova_coleta/dados
+# A análise espera que os arquivos estejam em <root>/dados/.
+python codigo/analise_extensao.py --root nova_coleta
+# As figuras exigem também os arquivos da campanha original no root de análise.
+```
 
-## Reprodutibilidade
+Os resultados variam conforme a máquina e estado do sistema. Não execute benchmarks dentro de callbacks Streamlit. Para hospedar no Streamlit Community Cloud: selecione o repositório, a branch `Laboratorio-5` e o arquivo de entrada `lab05/dashboard/app.py`; são necessários os CSVs/JSONs presentes em `lab05/dados`. A publicação é um passo externo à construção do código e não foi realizada automaticamente.
 
-- Coleta local: Python, SQLite, tabela sintética e 10 sessões.
-- Arquivos de dados desta branch: `dados/resumo_sessoes.csv`, `dados/analise.json`, `dados/metadados.json`.
-- Atenção: a leitura de benchmarks precisa separar o piloto da coleta principal e não tratar as 8.000 consultas como observações independentes.
+## Relatório no modelo do professor
 
-**Pendências:** registrar as issues/Projects, confirmar que outro grupo não escolheu SQLite, preencher nomes completos e realizar a revisão do trio. Os dados foram gerados em ambiente computacional de apoio, não declarados como coleta pessoal dos integrantes.
+O documento preserva **Introdução → Contexto → Metodologia (3.1–3.6) → Resultados (4.1–4.3) → Conclusão → Referências**, com GQM, sete categorias, tabela de métricas, inovações, gráficos e ameaças à validade. O dashboard é **complementar**, não substitui o relatório.
+
+O trabalho técnico está preparado; antes da entrega acadêmica é necessário preencher nomes completos, link/screenshot real do GitHub Projects, WIP, comprovar a movimentação/assignees das issues do trio, confirmar que nenhum outro grupo escolheu SQLite e revisar os resultados. Os resultados foram medidos no ambiente computacional de apoio, **não nos computadores dos integrantes**.
