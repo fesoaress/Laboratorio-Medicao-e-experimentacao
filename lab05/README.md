@@ -46,6 +46,13 @@ lab05/
 └── tests/                     # Testes de integridade e cálculos
 ```
 
+## Validação automatizada e apresentação
+
+- [Apresentação atualizada de 10 minutos](apresentacao/Roteiro_Dashboard_10min.md): Islayder 3 min, Vinícius 3min30 e Fernanda 3min30; inclui os **cinco** RQs, a extensão de intervalos e as inserções.
+- [Guia para montar e comprovar o GitHub Projects v2](documentos/Guia_GitHub_Projects.md).
+- Verificação local: `pytest -q lab05/tests` e `python -m compileall -q lab05`.
+- A validação de interface com `streamlit.testing.v1.AppTest` está programada para CI; a execução completa depende de instalar a biblioteca Streamlit.
+
 ## Execução local
 
 Python 3.11+ com SQLite embutido, mais dependências de análise do `dashboard/requirements.txt` para o dashboard. Para executar o painel com os dados versionados:
@@ -72,4 +79,4 @@ Os resultados variam conforme a máquina e estado do sistema. Não execute bench
 
 O documento preserva **Introdução → Contexto → Metodologia (3.1–3.6) → Resultados (4.1–4.3) → Conclusão → Referências**, com GQM, sete categorias, tabela de métricas, inovações, gráficos e ameaças à validade. O dashboard é **complementar**, não substitui o relatório.
 
-O utilitário de montagem de Word (`codigo/atualizar_relatorio.py`) usa como base um DOCX anterior que está no pacote de entrega; o documento final já está fornecido em `documentos/`. O trabalho técnico está preparado; antes da entrega acadêmica é necessário preencher nomes completos, link/screenshot real do GitHub Projects, WIP, comprovar a movimentação/assignees das issues do trio, confirmar que nenhum outro grupo escolheu SQLite e revisar os resultados. Os resultados foram medidos no ambiente computacional de apoio, **não nos computadores dos integrantes**.
+O utilitário de montagem de Word (`codigo/atualizar_relatorio.py`) usa como base um DOCX anterior que está no pacote de entrega; o documento final já está fornecido em `documentos/`. O trabalho técnico está preparado; as 12 issues já possuem responsáveis GitHub identificados. Ainda faltam o link/screenshot real do GitHub Projects, a aplicação documentada do WIP, a validação da execução pelo trio, os nomes completos e a confirmação com o professor sobre a exclusividade do SQLite. Os resultados foram medidos no ambiente computacional de apoio, **não nos computadores dos integrantes**.

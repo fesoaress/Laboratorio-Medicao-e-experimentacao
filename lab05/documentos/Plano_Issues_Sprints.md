@@ -19,7 +19,7 @@ Este quadro representa **como o trio dividiria a implementação do Lab05** caso
 ## Responsáveis no GitHub
 
 - As issues **#100, #103, #106 e #109** foram destinadas a **Islayder**, cujo usuário GitHub foi identificado como `Islayder`.
-- Para **Vinícius** e **Fernanda**, a responsabilidade aparece no título/corpo, mas os assignees do GitHub precisam de seus usernames confirmados.
+- As issues **#101, #104, #107 e #110** foram atribuídas ao usuário `viniciusgomesrod`, seguindo o histórico de issues do grupo. As issues **#102, #105, #108 e #111** foram atribuídas ao usuário `fesoaress`, conforme as issues de Fernanda nos Labs anteriores. Esta é atribuição de responsabilidade planejada, não autoria demonstrada.
 - Todas as issues começam abertas como tarefas propostas. Fechá-las exige evidência real: commit, arquivo revisado, resultado da execução ou aprovação do trio.
 
 **Referência:** [branch Laboratorio-5](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/tree/Laboratorio-5/lab05) · [PR #99](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/pull/99).

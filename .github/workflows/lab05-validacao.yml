@@ -1,0 +1,45 @@
+name: Lab05 — testes e smoke do dashboard
+
+on:
+  push:
+    branches: [Laboratorio-5]
+    paths:
+      - 'lab05/**'
+      - '.github/workflows/lab05-validacao.yml'
+  pull_request:
+    paths:
+      - 'lab05/**'
+      - '.github/workflows/lab05-validacao.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  lab05:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r lab05/dashboard/requirements.txt pytest python-docx
+      - name: Compilar fontes
+        run: python -m compileall -q lab05
+      - name: Testar dados e cálculo
+        run: python -m pytest -q lab05/tests
+      - name: Verificar importação e execução do aplicativo (AppTest)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from streamlit.testing.v1 import AppTest
+          source=Path('lab05/dashboard/app.py').resolve()
+          test=AppTest.from_file(str(source),default_timeout=45).run(timeout=45)
+          if test.exception:
+              raise AssertionError('O dashboard gerou exceções: '+repr([str(e.message) for e in test.exception]))
+          assert len(test.tabs)==6, f'Esperadas 6 abas; houve {len(test.tabs)}'
+          print('Streamlit AppTest OK: seis abas e nenhuma exceção')
+          PY
