@@ -2,9 +2,13 @@
 
 Este guia é um **plano operacional**. Não há evidência de um board v2 configurado ou de movimentações reais neste repositório. Não inserir screenshot artificial.
 
+## Quadro já usado pelo grupo (Lab03)
+
+O relatório anterior do grupo registrou **https://github.com/users/fesoaress/projects/5** como Projects v2 usado no Lab03 em 21/10/2026, com as colunas Backlog, In progress, In review e Done, e WIP historicamente declarado de 3 em In progress e 2 em In review. Essa informação é **histórica**, não comprovação de que o board contém as issues do Lab05 em 28/11/2026. Verificar se será usado o mesmo quadro.
+
 ## Abrir/criar o projeto
 
-1. No GitHub conectado à conta do grupo, abrir a aba **Projects** e criar/abrir um board de Lab05.
+1. No GitHub conectado à conta do grupo, abrir o [Projects #5 utilizado no Lab03](https://github.com/users/fesoaress/projects/5), confirmar se o mesmo quadro será reutilizado; se não, criar um board novo para o Lab05.
 2. Configurar o campo **Status** com, no mínimo, as opções **Backlog → To Do → Doing → Review → Done**.
 3. Adicionar as 12 issues [#100–#111](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/issues?q=is%3Aissue+lab05) ao projeto. **Não marque concluído sem o trabalho realmente revisado.**
 4. Criar um campo **Sprint** (single-select) com **Lab05S01, Lab05S02, Lab05S03, Final**; aplicar aos itens correspondentes.

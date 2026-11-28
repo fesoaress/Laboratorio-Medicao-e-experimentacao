@@ -4,7 +4,7 @@
 
 - Confirmar a escolha do SQLite com o professor e exclusividade do software entre grupos.
 - Completar nomes completos do trio e data oficial de entrega na tabela de identificação do documento.
-- Vincular as issues #100–#111 ao **GitHub Projects v2**, configurando o fluxo Backlog → To Do → Doing → Review → Done e registrando uma política de limite WIP **realmente aplicada**.
+- Confirmar se o [Projects #5 do Lab03](https://github.com/users/fesoaress/projects/5) será reutilizado; vincular as issues #100–#111 ao **GitHub Projects v2**, configurando o fluxo Backlog → To Do → Doing → Review → Done e registrando uma política de limite WIP **realmente aplicada**.
 - Inserir **link e screenshot autêntico** do Kanban no relatório; não simular movimentações ou atribuições.
 - [x] Atribuir issues às contas GitHub dos três integrantes, reaproveitando os assignees confirmados em issues dos Labs anteriores.
 - [ ] Registrar os commits/arquivos realmente revisados por cada integrante; atribuição de issue não equivale a execução.

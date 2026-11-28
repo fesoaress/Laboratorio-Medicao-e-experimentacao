@@ -9,7 +9,7 @@
 | Professor(a) | Danilo Maia |
 | Laboratório | Lab05 — Experimento em Software Real (SQLite) |
 | Grupo (trio) | Islayder · Vinícius · Fernanda (completar nomes completos antes da entrega) |
-| Repositório / GitHub Projects | https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/tree/Laboratorio-5/lab05; GitHub Projects v2: link e captura não confirmados |
+| Repositório / GitHub Projects | https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/tree/Laboratorio-5/lab05; Projects histórico do grupo: https://github.com/users/fesoaress/projects/5 (associação ao Lab05 e captura ainda não verificadas) |
 | Data de entrega | Data de entrega a confirmar · revisão da coleta: 28/11/2026 |
 
 ## 1. Introdução
