@@ -4,6 +4,8 @@
 
 A entrega reúne o **relatório no modelo do professor** (não um artigo científico), um **dashboard Streamlit** para explorar os dados, scripts reproduzíveis e registros brutos. A ampliação complementa a busca pontual original com seletividade de intervalos, inserções e armazenamento.
 
+**Dashboard online:** [Acessar o SQLite Index Lab](https://indexsql-puc.streamlit.app/)
+
 ## Perguntas e respostas observadas
 
 | RQ | Pergunta | Resultado do benchmark local |
@@ -48,7 +50,7 @@ lab05/
 
 ## Validação automatizada e apresentação
 
-**CI confirmado (28/11/2026):** os testes de dados e o smoke test do Streamlit passaram no [GitHub Actions](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/actions/runs/46199987184). O painel ainda não foi testado visualmente em navegador externo nem publicado.
+**CI confirmado (28/11/2026):** os testes de dados e o smoke test do Streamlit passaram no [GitHub Actions](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/actions/runs/46199987184). O dashboard está disponível em [Streamlit Community Cloud](https://indexsql-puc.streamlit.app/).
 
 - [Apresentação atualizada de 10 minutos](apresentacao/Roteiro_Dashboard_10min.md): Islayder 3 min, Vinícius 3min30 e Fernanda 3min30; inclui os **cinco** RQs, a extensão de intervalos e as inserções.
 - [Guia para conferir e comprovar o GitHub Projects v2](documentos/Guia_GitHub_Projects.md); o [Projects #5 do grupo](https://github.com/users/fesoaress/projects/5) aparece no relatório do Lab03, mas sua configuração atual para o Lab05 ainda não foi validada.
@@ -75,7 +77,7 @@ python codigo/analise_extensao.py --root nova_coleta
 # As figuras exigem também os arquivos da campanha original no root de análise.
 ```
 
-Os resultados variam conforme a máquina e estado do sistema. Não execute benchmarks dentro de callbacks Streamlit. Para hospedar no Streamlit Community Cloud: selecione o repositório, a branch `Laboratorio-5` e o arquivo de entrada `lab05/dashboard/app.py`; são necessários os CSVs/JSONs presentes em `lab05/dados`. A publicação é um passo externo à construção do código e não foi realizada automaticamente.
+Os resultados variam conforme a máquina e estado do sistema. Não execute benchmarks dentro de callbacks Streamlit. Para hospedar no Streamlit Community Cloud: selecione o repositório, a branch `Laboratorio-5` e o arquivo de entrada `lab05/dashboard/app.py`; são necessários os CSVs/JSONs presentes em `lab05/dados`. O dashboard publicado pode ser acessado em [indexsql-puc.streamlit.app](https://indexsql-puc.streamlit.app/).
 
 ## Relatório no modelo do professor
 
