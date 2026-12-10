@@ -7,7 +7,7 @@ documentação e artefatos finais separados por estudo.
 - [Lab02 — Assistentes de IA versus codificação manual](lab02/README.md)
 - [Lab03 — Mineração de métricas DORA](lab03/README.md)
 - [Lab04 — Teste Z para proporção e binomial exato](https://github.com/fesoaress/Laboratorio-Medicao-e-experimentacao/blob/Laboratorio-4/lab04/README.md) · [Dashboard público](https://lab04-medicao-pucminas.streamlit.app/)
-- [Lab05 — Experimento em software real (SQLite)](lab05/README.md)
+- [Lab05 — Experimento em software real (SQLite)](lab05/README.md) · [Dashboard público](https://indexsql-puc.streamlit.app/)
 
 ## Estrutura
 
