@@ -1,0 +1,132 @@
+{
+  "proveniencia": "campanha independente 28/11/2026, SQLite real em Linux e dados sintéticos",
+  "alpha_exploratorio": 0.05,
+  "avisos": [
+    "Comparações por intervalo são exploratórias e múltiplas; p-valores não têm ajuste por multiplicidade.",
+    "Sessões do mesmo host não garantem independência estatística; os intervalos descrevem variação local.",
+    "O resultado histórico de busca pontual é de outra campanha; não combinar níveis absolutos para um mesmo cenário de SLA.",
+    "Medidas de inserção são por lote com BEGIN/COMMIT; a diferença por linha é uma média derivada e não uma medição unitária de INSERT.",
+    "A seletividade é a porcentagem de chaves numéricas selecionadas; valores são retornados agregados em SQL."
+  ],
+  "intervalos": [
+    {
+      "seletividade_pct": 0.1,
+      "linhas_intervalo": 60,
+      "n_sessoes": 10,
+      "n_pares_blocos": 60,
+      "consultas_por_tratamento": 2100,
+      "sem_indice_mediana_ms": 2.2320124855,
+      "com_indice_mediana_ms": 0.0423756,
+      "razao_mediana_blocos": 52.67211521488781,
+      "reducao_latencia_pct": 98.10146223306151,
+      "mediana_razoes_sessoes": 55.05493608372872,
+      "ic95_razao_medianas_sessoes": [
+        50.5920092266414,
+        57.7632447460819
+      ],
+      "teste": "teste exato unilateral dos sinais em 10 sessões; H1: sem índice mais lento",
+      "sessoes_favoraveis": 10,
+      "sessoes_contrarias": 0,
+      "p_unilateral": 0.0009765625
+    },
+    {
+      "seletividade_pct": 1.0,
+      "linhas_intervalo": 600,
+      "n_sessoes": 10,
+      "n_pares_blocos": 60,
+      "consultas_por_tratamento": 1440,
+      "sem_indice_mediana_ms": 2.2717835414999996,
+      "com_indice_mediana_ms": 0.271323771,
+      "razao_mediana_blocos": 8.37296169490435,
+      "reducao_latencia_pct": 88.05679475867441,
+      "mediana_razoes_sessoes": 8.369342621056308,
+      "ic95_razao_medianas_sessoes": [
+        8.075132923030985,
+        8.536234681229228
+      ],
+      "teste": "teste exato unilateral dos sinais em 10 sessões; H1: sem índice mais lento",
+      "sessoes_favoraveis": 10,
+      "sessoes_contrarias": 0,
+      "p_unilateral": 0.0009765625
+    },
+    {
+      "seletividade_pct": 10.0,
+      "linhas_intervalo": 6000,
+      "n_sessoes": 10,
+      "n_pares_blocos": 60,
+      "consultas_por_tratamento": 720,
+      "sem_indice_mediana_ms": 2.596433625,
+      "com_indice_mediana_ms": 2.5448612085,
+      "razao_mediana_blocos": 1.0202653159739103,
+      "reducao_latencia_pct": 1.986279025330373,
+      "mediana_razoes_sessoes": 1.015832037598154,
+      "ic95_razao_medianas_sessoes": [
+        1.0031651977636726,
+        1.0383802097711587
+      ],
+      "teste": "teste exato unilateral dos sinais em 10 sessões; H1: sem índice mais lento",
+      "sessoes_favoraveis": 8,
+      "sessoes_contrarias": 2,
+      "p_unilateral": 0.0546875
+    },
+    {
+      "seletividade_pct": 50.0,
+      "linhas_intervalo": 30000,
+      "n_sessoes": 10,
+      "n_pares_blocos": 60,
+      "consultas_por_tratamento": 300,
+      "sem_indice_mediana_ms": 3.5513999,
+      "com_indice_mediana_ms": 12.5752348,
+      "razao_mediana_blocos": 0.2824122138856604,
+      "reducao_latencia_pct": -254.09233412435475,
+      "mediana_razoes_sessoes": 0.28359360586246635,
+      "ic95_razao_medianas_sessoes": [
+        0.2783262902854956,
+        0.2925552718383118
+      ],
+      "teste": "teste exato unilateral dos sinais em 10 sessões; H1: sem índice mais lento",
+      "sessoes_favoraveis": 0,
+      "sessoes_contrarias": 10,
+      "p_unilateral": 1.0
+    },
+    {
+      "seletividade_pct": 100.0,
+      "linhas_intervalo": 60000,
+      "n_sessoes": 10,
+      "n_pares_blocos": 60,
+      "consultas_por_tratamento": 180,
+      "sem_indice_mediana_ms": 4.4525468335,
+      "com_indice_mediana_ms": 25.0442483335,
+      "razao_mediana_blocos": 0.1777872018440309,
+      "reducao_latencia_pct": -462.47018324596814,
+      "mediana_razoes_sessoes": 0.17801937773327603,
+      "ic95_razao_medianas_sessoes": [
+        0.17631576748580677,
+        0.18012869089587583
+      ],
+      "teste": "teste exato unilateral dos sinais em 10 sessões; H1: sem índice mais lento",
+      "sessoes_favoraveis": 0,
+      "sessoes_contrarias": 10,
+      "p_unilateral": 1.0
+    }
+  ],
+  "insercoes": {
+    "n_sessoes": 10,
+    "n_pares_blocos": 80,
+    "linhas_por_lote": 150,
+    "total_insercoes_por_tratamento": 12000,
+    "sem_indice_mediana_lote_ms": 1.1671785,
+    "com_indice_mediana_lote_ms": 1.3117169999999998,
+    "sobrecusto_pct": 12.383581431631917,
+    "sobrecusto_por_linha_ms_estimado": 0.0009635899999999993,
+    "razao_sem_sobre_com": 0.889809692182079,
+    "ic95_razao_sem_sobre_com_sessoes": [
+      0.8260715504911049,
+      0.9530680369707745
+    ],
+    "teste": "teste exato unilateral dos sinais em 10 sessões; H1: lotes com índice mais lentos",
+    "sessoes_favoraveis": 10,
+    "sessoes_contrarias": 0,
+    "p_unilateral": 0.0009765625
+  }
+}

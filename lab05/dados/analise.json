@@ -1,0 +1,40 @@
+{
+  "status": "analise de experimento local com dados sinteticos; nao extrapolar para producao",
+  "unidade_descritiva": "bloco de 50 consultas",
+  "unidade_inferencial": "sessao: mediana dos blocos pareados",
+  "alpha": 0.05,
+  "hipotese_nula": "mediana da diferenca entre sessoes <= 0",
+  "hipotese_alternativa": "mediana da diferenca entre sessoes > 0",
+  "n_sessoes": 10,
+  "n_blocos_pareados": 80,
+  "n_consultas_por_tratamento": 4000,
+  "mediana_blocos_sem_indice_ms": 2.10297321,
+  "mediana_blocos_com_indice_ms": 0.00635496,
+  "diferenca_de_medianas_blocos_ms": 2.09661825,
+  "aceleracao_razao_de_medianas_blocos": 330.9184023188187,
+  "reducao_latencia_pct": 99.69781070106927,
+  "mediana_sessoes_sem_indice_ms": 2.1112545550000004,
+  "mediana_sessoes_com_indice_ms": 0.006279345,
+  "mediana_diferenca_pareada_sessoes_ms": 2.10479845,
+  "mediana_aceleracao_pareada_sessoes_x": 334.061741354695,
+  "n_sessoes_positivas": 10,
+  "n_sessoes_negativas": 0,
+  "teste": "teste exato unilateral dos sinais, sobre diferencas de medianas por sessao",
+  "p_valor_unilateral": 0.0009765625,
+  "ic95_bootstrap_percentil_diferenca_razao_medianas_sessoes_ms": [
+    2.0689272700000005,
+    2.1453473699999996
+  ],
+  "ic95_bootstrap_percentil_aceleracao_razao_medianas_sessoes_x": [
+    320.3808746566783,
+    355.39726208431136
+  ],
+  "bootstrap_n": 20000,
+  "bootstrap_seed": 20261121,
+  "armazenamento_adicional_indice_bytes": 659456,
+  "armazenamento_adicional_indice_kib": 644.0,
+  "exemplo_10000_consultas_sem_indice_s": 21.0297321,
+  "exemplo_10000_consultas_com_indice_s": 0.0635496,
+  "exemplo_10000_consultas_economia_s": 20.966182500000002,
+  "limite_ci": "IC bootstrap apenas variabilidade entre as 10 sessoes consecutivas neste mesmo ambiente; nao inclui variabilidade de outros computadores ou workloads"
+}

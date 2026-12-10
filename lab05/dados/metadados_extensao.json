@@ -1,0 +1,103 @@
+{
+  "tipo": "benchmark local controlado, dados sintéticos; não representam produção",
+  "campanha": "Extensao 28/11/2026. Separada do experimento de 21/11/2026",
+  "sqlite_version": "3.46.1",
+  "python": "3.13.5",
+  "sistema": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_count_logico": 5,
+  "seed": 20261128,
+  "n_registros_iniciais": 60000,
+  "read_sessions": 10,
+  "read_blocks": 6,
+  "write_sessions": 10,
+  "write_blocks": 8,
+  "insert_batch": 150,
+  "seletividades_pct": [
+    0.1,
+    1.0,
+    10.0,
+    50.0,
+    100.0
+  ],
+  "consultas_intervalo_por_bloco": {
+    "0.1": 35,
+    "1.0": 24,
+    "10.0": 12,
+    "50.0": 5,
+    "100.0": 3
+  },
+  "PRAGMA": {
+    "automatic_index": "OFF",
+    "cache_size": "-2048 KiB",
+    "temp_store": "MEMORY",
+    "synchronous": "FULL"
+  },
+  "consulta": "SELECT SUM(LENGTH(valor)) WHERE chave BETWEEN ? AND ?",
+  "escrita": "BEGIN IMMEDIATE; INSERT ... (n linhas); COMMIT;",
+  "controle": "mesmos dados e parâmetros para os braços; ordem alternada; nova cópia do banco por sessão de escrita; resultados SQL checados",
+  "metadados_base": {
+    "planos": {
+      "sem_indice": [
+        "SCAN pedidos_sem"
+      ],
+      "com_indice": [
+        "SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave=?)"
+      ]
+    },
+    "page_size_bytes": 4096,
+    "pages_before": 1101,
+    "pages_after": 1262,
+    "extra_index_bytes": 659456
+  },
+  "planos_intervalos": {
+    "0.1": {
+      "sem_indice": [
+        "SCAN pedidos_sem"
+      ],
+      "com_indice": [
+        "SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave>? AND chave<?)"
+      ]
+    },
+    "1.0": {
+      "sem_indice": [
+        "SCAN pedidos_sem"
+      ],
+      "com_indice": [
+        "SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave>? AND chave<?)"
+      ]
+    },
+    "10.0": {
+      "sem_indice": [
+        "SCAN pedidos_sem"
+      ],
+      "com_indice": [
+        "SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave>? AND chave<?)"
+      ]
+    },
+    "50.0": {
+      "sem_indice": [
+        "SCAN pedidos_sem"
+      ],
+      "com_indice": [
+        "SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave>? AND chave<?)"
+      ]
+    },
+    "100.0": {
+      "sem_indice": [
+        "SCAN pedidos_sem"
+      ],
+      "com_indice": [
+        "SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave>? AND chave<?)"
+      ]
+    }
+  },
+  "sha256_csv_intervalos": "89df283f0699716886721f53339e7ad38a7f3bb4fb151ad7f9df7f7b5568d83c",
+  "sha256_csv_insercoes": "4fc095e1e734c897247bdb9f731654db446a60b5785a14e1e72a17fd8b7addb1",
+  "n_linhas_intervalos": 600,
+  "n_linhas_insercoes": 160,
+  "duracao_segundos_aproximada": 24.58,
+  "validade": "Sessões sequenciais no mesmo host; cache, Python, SO e hardware podem alterar os valores; inferir por sessão, não por chamada SQL",
+  "registro_metadados_utc": "2026-11-28T22:45:06+00:00",
+  "inicio_utc": "não registrado na primeira execução; registrado em futuras reexecuções",
+  "observacao_temporal": "registro_metadados_utc é o horário de geração do metadado, não o início exato da medição"
+}

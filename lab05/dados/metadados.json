@@ -1,0 +1,50 @@
+{
+  "planos": {
+    "sem_indice": [
+      "SCAN pedidos_sem"
+    ],
+    "com_indice": [
+      "SEARCH pedidos_com USING INDEX idx_chave_pedidos_com (chave=?)"
+    ]
+  },
+  "page_size_bytes": 4096,
+  "pages_before": 1101,
+  "pages_after": 1262,
+  "extra_index_bytes": 659456,
+  "tipo": "experimento local controlado com dados sinteticos; nao e benchmark em producao",
+  "data_inicio_utc": "2026-11-21T14:45:25+00:00",
+  "data_fim_utc": "2026-11-21T14:45:34+00:00",
+  "seed": 20261121,
+  "sqlite_version": "3.46.1",
+  "python": "3.13.5",
+  "sistema": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "maquina": "x86_64",
+  "processador": "",
+  "cpu_count_logico": 5,
+  "rows_per_table": 60000,
+  "sessions": 10,
+  "blocks_per_session": 8,
+  "queries_per_block": 50,
+  "n_queries_per_treatment": 4000,
+  "PRAGMA": {
+    "automatic_index": "OFF",
+    "cache_size": "-2048 KiB",
+    "temp_store": "MEMORY"
+  },
+  "resumo_blocos": {
+    "sem_indice": {
+      "mediana_bloco_ms": 2.10297321,
+      "media_bloco_ms": 2.124912518,
+      "min_bloco_ms": 2.03053302,
+      "max_bloco_ms": 2.40170704
+    },
+    "com_indice": {
+      "mediana_bloco_ms": 0.00635496,
+      "media_bloco_ms": 0.0064030445,
+      "min_bloco_ms": 0.0054372,
+      "max_bloco_ms": 0.00866396
+    }
+  },
+  "sha256_medicoes_csv": "a1aea83ba281b0c1722faba3c18b3f74a37e1bca1916a2b5d9d57b5ac5a7c11a",
+  "observacao": "resultados dependem de cache, carga, versao, hardware e consulta; somente conclusoes locais"
+}
